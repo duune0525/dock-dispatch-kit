@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dock and Dispatch Kit</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--surface:#fff;--line:#dde1e7;--field:#c3cad3;--ink:#18212c;--muted:#5d6877;--blue:#1258a8;--blue-d:#0d467f;--bar:#102a43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--bar);color:#fff;height:52px;display:flex;align-items:center;gap:10px;padding:0 20px;font-weight:600;font-size:15px}
+header svg{width:22px;height:22px}
+nav{background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:24px;padding:0 20px;overflow-x:auto}
+nav button{border:0;background:none;font:500 14px 'IBM Plex Sans',system-ui,sans-serif;height:auto;border-radius:0;color:var(--muted);padding:13px 0 11px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--blue)}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:20px;font-weight:600;margin:0 0 2px}.sub{color:var(--muted);margin:0 0 18px}
+section{display:none}section.on{display:block}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ph{padding:11px 16px;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pb{padding:16px}.pf{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;background:#fafbfc;border-radius:0 0 6px 6px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:500;font-size:13px}
+input,select{font:14px 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--field);border-radius:4px;height:36px;padding:0 10px;width:100%;min-width:0;margin-top:4px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.qty{display:flex}.qty input{border-radius:4px 0 0 4px}.qty select{width:84px;flex:none;border-radius:0 4px 4px 0;border-left:0;background:#f5f6f8}
+button{font:500 13px 'IBM Plex Sans',system-ui,sans-serif;height:34px;padding:0 14px;border-radius:4px;border:1px solid var(--field);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#f1f3f6}nav button:hover{background:none;color:var(--ink)}button:disabled{opacity:.5;cursor:default}button.go{background:var(--blue);border-color:var(--blue);color:#fff}button.go:hover{background:var(--blue-d)}
+button.link{border:0;background:none;color:var(--blue);padding:0;height:auto}button.push{margin-left:auto}
+.status{display:inline-block;font-weight:600;font-size:12px;padding:2px 8px;border-radius:4px;background:#eceff3;color:#46505e;white-space:nowrap}
+.status.ok{background:#e3f3e8;color:#17663a}.status.warn{background:#fdf0d3;color:#7a5200}.status.bad{background:#fbe5e4;color:#a12622}
+dl{margin:12px 0 0}dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}dt{color:var(--muted)}dd{margin:0;font-weight:500;text-align:right;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 16px;border-bottom:1px solid var(--line)}tr:last-child>*{border-bottom:0}
+thead th{font-size:12px;font-weight:600;color:var(--muted);background:#fafbfc}
+td.n,th.n{text-align:right}.empty{color:var(--muted);text-align:center;padding:26px}
+.cmp th[scope=row]{font-weight:500;width:34%}.cmp td{padding:5px 8px}.cmp input{margin:0;text-align:right}.cmp thead th{padding:9px 8px}.cmp thead th:first-child,.cmp th[scope=row]{padding-left:16px}
+.pb .sub{margin:4px 0 0}.big{font-size:22px;font-weight:600;line-height:1.3}
+footer{color:var(--muted);font-size:12px;margin-top:20px}
+.mt{margin-top:16px}
+@media(max-width:760px){.split{grid-template-columns:1fr}main{padding:18px 12px 40px}.form{grid-template-columns:1fr}input,select{font-size:16px;height:40px}.cmp input{font-size:16px}#rec th,#rec td{padding:8px 6px;font-size:13px}#rec thead th{font-size:12px}#rec tr>:first-child{padding-left:12px}.cmp th[scope=row]{width:40%}.cmp td{padding:5px 4px}.cmp input{padding:0 6px}}
+</style></head><body>
+<header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h5l3 4v3h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Dock and Dispatch Kit</header>
+<nav aria-label="Tools"></nav>
+<main>
+<section id="rec"><h1>Receiving</h1><p class="sub">Match the purchase order, your count and the packing slip.</p>
+<div class="split"><div class="panel"><div class="ph">Line item<button class="link" id="ex">Fill sample data</button></div>
+<div class="pb"><div class="form">
+<label>Item<input id="item"></label><label>Units per case<input id="per" inputmode="numeric"></label>
+<label>Quantity ordered<span class="qty"><input id="o" inputmode="decimal"><select id="ou" aria-label="Ordered unit"><option value="case">Cases</option><option value="each">Each</option></select></span></label>
+<label>Quantity counted<span class="qty"><input id="r" inputmode="decimal"><select id="ru" aria-label="Counted unit"><option value="each">Each</option><option value="case">Cases</option></select></span></label>
+<label>Packing slip quantity<span class="qty"><input id="s" inputmode="decimal"><select id="su" aria-label="Slip unit"><option value="each">Each</option><option value="case">Cases</option></select></span></label>
+</div></div><div class="pf"><button class="go" id="add">Add to log</button><button id="clr">Clear fields</button></div></div>
+<div class="panel" aria-live="polite"><div class="ph">Result<span class="status" id="recStat"></span></div><div class="pb"><div id="recOut"></div><dl id="recNums"></dl></div></div></div>
+<div class="panel mt"><div class="ph">Receiving log<span><button id="csv">Copy as CSV</button> <button id="clrLog">Clear log</button></span></div>
+<div class="scroll"><table><thead><tr><th>Item</th><th class="n">Ordered</th><th class="n">Counted</th><th class="n">Slip</th><th>Status</th></tr></thead><tbody id="log"></tbody></table></div></div></section>
+
+<section id="apt"><h1>Appointments</h1><p class="sub">Send the driver and receiver the same details.</p>
+<div class="split"><div class="panel"><div class="ph">Appointment details</div><div class="pb"><div class="form">
+<label>Load number<input id="ref"></label><label>Facility<input id="fac"></label><label>Date<input id="date" type="date"></label><label>Time<input id="time" type="time"></label>
+<label>Facility time zone<select id="zone"><option>Eastern</option><option>Central</option></select></label><label>Confirmation number<input id="conf"></label><label>Confirmed by<input id="by"></label><label>Check-in instructions<input id="rule"></label></div></div></div>
+<div class="panel"><div class="ph">Confirmation<span class="status" id="aptStat"></span></div><div class="pb"><dl id="aptOut" style="margin-top:-8px"></dl></div><div class="pf"><button class="go" id="copyApt">Copy confirmation</button></div></div></div></section>
+
+<section id="pay"><h1>Load comparison</h1><p class="sub">See what each load leaves after fuel, tolls and trip costs.</p>
+<div class="split"><div class="panel"><div class="ph">Trip figures<button class="link" id="payEx">Fill sample data</button></div>
+<div class="scroll"><table class="cmp"><thead><tr><th></th><th>Load A</th><th>Load B</th></tr></thead><tbody id="loads"></tbody></table></div></div>
+<div class="panel" aria-live="polite"><div class="ph">Result</div><div class="pb" id="payOut"></div></div></div>
+<footer>Figures do not include truck payment, insurance, maintenance or taxes.</footer></section>
+<footer>Entries are not saved or sent. Check results against your own paperwork.</footer>
+</main><script src="logic.js"></script><script>
+const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const tabs={rec:'Receiving',apt:'Appointments',pay:'Load comparison'};
+for(const k in tabs){const b=el('button',tabs[k]);b.dataset.k=k;b.onclick=()=>show(k);document.querySelector('nav').append(b)}
+function show(k){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===k));document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}
+function row(dl,k,v){const d=el('div');d.append(el('dt',k),el('dd',v));dl.append(d)}
+function copy(text,btn){const was=btn.textContent,done=m=>{btn.textContent=m;setTimeout(()=>btn.textContent=was,1500)};
+ const fallback=()=>{const t=el('textarea');t.value=text;document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();done(ok?'Copied':'Copy did not work')};
+ navigator.clipboard?navigator.clipboard.writeText(text).then(()=>done('Copied'),fallback):fallback()}
+const F=['per','o','ou','r','ru','s','su'],log=[],NAME={wait:'Waiting',ok:'Matched',warn:'Discrepancy',bad:'Check entry'};
+function rec(){const x=L.receive(Object.fromEntries(F.map(k=>[k,$(k).value])));
+ $('recStat').className='status '+x.state;$('recStat').textContent=NAME[x.state];$('recOut').textContent=x.msg;
+ const n=$('recNums');n.textContent='';if(x.each){row(n,'Ordered',x.each.o+' units');row(n,'Counted',x.each.r+' units');row(n,'Packing slip',x.each.s+' units')}
+ $('add').disabled=!(x.state==='ok'||x.state==='warn');return x}
+F.forEach(k=>$(k).addEventListener('input',rec));
+function drawLog(){const b=$('log');b.textContent='';
+ if(!log.length){const tr=el('tr'),td=el('td','No items logged yet.','empty');td.colSpan=5;tr.append(td);b.append(tr);return}
+ log.forEach(e=>{const tr=el('tr');tr.append(el('td',e.item),el('td',e.o,'n'),el('td',e.r,'n'),el('td',e.s,'n'));const td=el('td');td.append(el('span',NAME[e.state],'status '+e.state));td.title=e.msg;tr.append(td);b.append(tr)})}
+const clearFields=()=>{['item','per','o','r','s'].forEach(k=>$(k).value='');rec()};
+$('add').onclick=()=>{const x=rec();if(!x.each||x.state==='bad')return;log.push({item:$('item').value.trim()||'Unnamed item',state:x.state,msg:x.msg,...x.each});drawLog();clearFields()};
+$('ex').onclick=()=>{const v={item:'Paper towels',per:'12',o:'3',ou:'case',r:'33',ru:'each',s:'36',su:'each'};for(const k in v)$(k).value=v[k];rec()};
+$('clr').onclick=clearFields;$('clrLog').onclick=()=>{if(log.length&&confirm('Clear the receiving log? This cannot be undone.')){log.length=0;drawLog()}};
+$('csv').onclick=e=>copy(['Item,Ordered units,Counted units,Slip units,Result',...log.map(x=>[x.item,x.o,x.r,x.s,x.msg].map(L.csvCell).join(','))].join('\n'),e.target);
+const A={ref:'Load number',fac:'Facility',date:'Date',time:'Time',conf:'Confirmation number',by:'Confirmed by'};
+let card='';
+function apt(){const v=k=>$(k).value.trim(),z=$('zone').value,m=/^(\d\d):(\d\d)$/.exec(v('time'));
+ const when=m?`${L.clock(+m[1],+m[2])} ${z} (${L.otherZone(v('time'),z)})`:'';
+ const rows=[['Load number',v('ref')],['Facility',v('fac')],['Date',L.longDate(v('date'))],['Time',when],['Confirmation number',v('conf')],['Confirmed by',v('by')]];if(v('rule'))rows.push(['Check-in',v('rule')]);
+ const d=$('aptOut');d.textContent='';rows.forEach(([k,x])=>row(d,k,x||'Not entered'));
+ card=['APPOINTMENT CONFIRMATION',...rows.map(([k,x])=>`${k}: ${x||'Not entered'}`)].join('\n');
+ const miss=Object.keys(A).filter(k=>!v(k)).length;$('aptStat').className='status '+(miss?'warn':'ok');$('aptStat').textContent=miss?miss+' missing':'Complete'}
+['ref','fac','date','time','zone','conf','by','rule'].forEach(k=>$(k).addEventListener('input',apt));
+$('copyApt').onclick=e=>copy(card,e.target);
+const P={pay:'Pay ($)',miles:'Loaded miles',dead:'Empty miles to pickup',fuel:'Fuel price per gallon ($)',mpg:'Miles per gallon',tolls:'Tolls ($)',other:'Other trip costs ($)',hours:'Total hours'};
+for(const k in P){const tr=el('tr'),th=el('th',P[k]);th.scope='row';tr.append(th);for(const s of ['A','B']){const td=el('td'),i=el('input');i.id=s+k;i.inputMode='decimal';i.setAttribute('aria-label',`Load ${s} ${P[k]}`);i.oninput=pay;td.append(i);tr.append(td)}$('loads').append(tr)}
+function pay(){const o=$('payOut'),r=['A','B'].map(s=>L.load(Object.fromEntries(Object.keys(P).map(k=>[k,$(s+k).value]))));o.textContent='';
+ if(!r[0]||!r[1]){o.textContent=['A','B'].some(s=>Object.keys(P).some(k=>Number.isNaN(L.num($(s+k).value))))?'Use numbers of 0 or more in every filled box.':'Enter pay, loaded miles, fuel price and miles per gallon for both loads.';return}
+ const $$=n=>(n<0?'-$':'$')+Math.abs(n).toFixed(2),diff=r[0].left-r[1].left;
+ o.append(el('div',Math.abs(diff)<.005?'Both loads leave the same amount':`Load ${diff>0?'A':'B'} leaves ${$$(Math.abs(diff))} more`,'big'));
+ if(r[0].perHour!==null&&r[1].perHour!==null&&Math.abs(r[0].perHour-r[1].perHour)>=.005){const h=r[0].perHour>r[1].perHour?'A':'B';o.append(el('div',`Load ${h} earns more per hour.`,'sub'))}
+ r.forEach((x,i)=>{const d=el('dl');const h=el('div');h.append(el('dd','Load '+'AB'[i]));d.append(h);row(d,'Left after trip costs',$$(x.left));row(d,'Per mile',$$(x.perMile));row(d,'Total miles',x.total);row(d,'Fuel cost',$$(x.fuelCost));if(x.perHour!==null)row(d,'Per hour',$$(x.perHour));o.append(d)})}
+$('payEx').onclick=()=>{const v={A:[900,400,50,4,6.5,20,0,10],B:[780,300,10,4,6.5,0,0,7]};for(const s in v)Object.keys(P).forEach((k,i)=>$(s+k).value=v[s][i]);pay()};
+show('rec');rec();drawLog();apt();pay();
+</script></body></html>
